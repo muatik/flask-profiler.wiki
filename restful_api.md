@@ -157,11 +157,13 @@ Date: Mon, 09 Dec 2013 14:18:47 GMT
     {
       "method": "GET", 
       "name": "/api/products", 
+      "count": 214, 
       "avgElapsed": 1.203, 
       "maxElapsed": 2.075, 
       "minElapsed": 0.807, 
     }, {
       "method": "POST", 
+      "count": 851, 
       "name": "/api/products", 
       "avgElapsed": 1.82, 
       "maxElapsed": 3.41, 
@@ -169,6 +171,7 @@ Date: Mon, 09 Dec 2013 14:18:47 GMT
     }, {
       "method": "GET", 
       "name": "/api/products/promoted", 
+      "count": 346, 
       "avgElapsed": 1.12, 
       "maxElapsed": 1.85, 
       "minElapsed": 0.52, 
