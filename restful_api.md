@@ -182,11 +182,12 @@ Date: Mon, 09 Dec 2013 14:18:47 GMT
 ```
 
 Another example:
-```
-GET api/measurements/grouped/?sort=count%2Cdesc&skip=0&limit=-1&startedAt=1444813906&endedAt=1445332306
+```http
+measurements/grouped/?sort=count%2Cdesc&skip=0&limit=-1&startedAt=1444813906&endedAt=1445332306
 ````
-```
-GET /flask-profiler/api/measurements/grouped/?sort=maxElapsed%2Casc&skip=0&limit=-1&startedAt=1444813906&endedAt=1445332306 HTTP/1.1
+
+```http
+api/measurements/grouped/?sort=maxElapsed%2Casc&skip=0&limit=-1&startedAt=1444813906&endedAt=1445332306
 ```
 
 
@@ -243,5 +244,42 @@ Date: Mon, 09 Dec 2013 14:18:47 GMT
         }, 
         "url": "http://127.0.0.1:5000/api/product/412/comments"
       }
+}
+```
+
+
+
+
+## Get Distribution of Methods in a time period
+
+* End-point: **`/api/v1/methodDistribution/`**
+* Request Type: **`HTTP GET`**
+* Auth Required: No
+
+To get the frequency distribution of methods in a specified time period, you can use the following example:
+
+#### Example
+The following request gets distribution between 1444814238(timestamp) and 1445332638(timestamp).
+
+##### Request:
+```http
+GET /api/measurements/methodDistribution/?startedAt=1444814238&endedAt=1445332638 HTTP/1.1
+Host: domain.com
+
+```
+
+##### Response
+```http
+HTTP/1.1 200 OK
+Date: Mon, 09 Dec 2013 14:18:47 GMT
+
+
+{
+  "distribution": {
+    "GET": 1558, 
+    "PUT": 453,
+    "POST": 1213,
+    "DELETE": 389
+  }
 }
 ```
