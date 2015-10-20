@@ -4,7 +4,7 @@ You can find avaiable API endpoints supported by flask-profiler in this page. Th
 ## Get all
 
 
-* End-point: **`/api/measurements/filter/`**
+* End-point: **`/api/measurements/`**
 * Request Type: **`HTTP GET`**
 * Auth Required: No
 
@@ -12,7 +12,7 @@ You can find avaiable API endpoints supported by flask-profiler in this page. Th
 In this example, you can find a http request which is supposed to fetch all measurements. Since you do not provide a date range filter, only the measurements recorded withing past 7 days will be sent.
 ##### Request:
 ```http
-GET /api/measurements/filter/ HTTP/1.1
+GET /api/measurements/ HTTP/1.1
 Host: domain.com
 
 ```
@@ -23,27 +23,20 @@ HTTP/1.1 200 OK
 Date: Mon, 09 Dec 2013 14:18:47 GMT
 
 
+
 {
   "measurements": [
     {
-      "method": "GET", 
-      "name": "/api/products", 
       "args": [], 
-      "kwargs": {}, 
-      "elapsed": "0.002", 
-      "endedAt": "1444318633.24", 
-      "id": "56168da96bb200684f92c116", 
-      "startedAt": "1444318633.24",
       "context": {
         "args": {}, 
         "body": "", 
         "form": {}, 
-        "func": "getProducts", 
+        "func": "listProducts", 
         "headers": {
           "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8", 
           "Accept-Encoding": "gzip, deflate, sdch", 
           "Accept-Language": "en-US,en;q=0.8,tr;q=0.6", 
-          "Cache-Control": "max-age=0", 
           "Connection": "keep-alive", 
           "Content-Length": "", 
           "Content-Type": "", 
@@ -51,22 +44,23 @@ Date: Mon, 09 Dec 2013 14:18:47 GMT
           "Upgrade-Insecure-Requests": "1", 
           "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/44.0.2403.157 Safari/537.36"
         }, 
-        "url": "http://127.0.0.1:5000/api/products"
+        "url": "http://127.0.0.1:5000/products"
       }, 
-    }, {
-      "method": "PUT", 
-      "name": "/api/product/<productId>/comments", 
+      "elapsed": 3e-06, 
+      "endedAt": 1444991539.945816, 
+      "id": 95, 
+      "kwargs": {}, 
+      "method": "GET", 
+      "name": "/products", 
+      "startedAt": 1444991539.945813
+    }, 
+    {
       "args": [], 
-      "kwargs": {"productId": 412},
-      "elapsed": "0.051", 
-      "endedAt": "1444318633.24", 
-      "id": "56168da96bb200684f92c117",  
-      "startedAt": "1444318633.24",
       "context": {
         "args": {}, 
         "body": "", 
-        "form": {"comment": "this is a value from a html form field"}, 
-        "func": "insertComment", 
+        "form": {}, 
+        "func": "listProducts", 
         "headers": {
           "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8", 
           "Accept-Encoding": "gzip, deflate, sdch", 
@@ -79,8 +73,15 @@ Date: Mon, 09 Dec 2013 14:18:47 GMT
           "Upgrade-Insecure-Requests": "1", 
           "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/44.0.2403.157 Safari/537.36"
         }, 
-        "url": "http://127.0.0.1:5000/api/product/412/comments"
-      }
+        "url": "http://127.0.0.1:5000/products"
+      }, 
+      "elapsed": 2e-06, 
+      "endedAt": 1444990084.131159, 
+      "id": 94, 
+      "kwargs": {}, 
+      "method": "GET", 
+      "name": "/products", 
+      "startedAt": 1444990084.131157
     }
   ]
 }
@@ -88,7 +89,7 @@ Date: Mon, 09 Dec 2013 14:18:47 GMT
 
 
 ## Filter
-* End-point: **`/api/measurements/filter/`**
+* End-point: **`/api/measurements/`**
 * Request Type: **`HTTP GET`**
 * Auth Required: No
 
@@ -134,14 +135,14 @@ Whereas filtering APIs returns a list of individual measurements , this grouped 
 Filtering on grouped measurements is also supported. The following filter keys ara availabile on grouped list: `startedAt`, `endedAt`, `method`
 
 ### Sorting grouped measurements
-You can sort the list of grouped measurements by `count`, `avgElapsed`, `minElapsed`, `maxElapsed` 
+You can sort the list of grouped measurements by `count`, `avgElapsed`, `minElapsed`, `maxElapsed`
 
 #### Example
 The following request filters grouped measurements by date range, and sort the list ascending by `avgElapsed`.
 
 ##### Request:
 ```http
-GET /api/v1/measurements/grouped/?startedAt=1444780800&endedAt=1444953600&sort=avgElapsed,ascending HTTP/1.1
+GET /api/v1/measurements/grouped/?startedAt=1444780800&endedAt=1444953600&sort=avgElapsed,asc HTTP/1.1
 Host: domain.com
 
 ```
@@ -179,6 +180,15 @@ Date: Mon, 09 Dec 2013 14:18:47 GMT
   ]
 }
 ```
+
+Another example:
+```
+GET api/measurements/grouped/?sort=count%2Cdesc&skip=0&limit=-1&startedAt=1444813906&endedAt=1445332306
+````
+```
+GET /flask-profiler/api/measurements/grouped/?sort=maxElapsed%2Casc&skip=0&limit=-1&startedAt=1444813906&endedAt=1445332306 HTTP/1.1
+```
+
 
 ## Get a specific measurement
 
