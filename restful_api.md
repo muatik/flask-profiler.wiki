@@ -283,3 +283,48 @@ Date: Mon, 09 Dec 2013 14:18:47 GMT
   }
 }
 ```
+
+
+
+## Get Time Series of Measurements
+
+* End-point: **`/api/v1/timeseries/`**
+* Request Type: **`HTTP GET`**
+* Auth Required: No
+
+To get the time series of requests(measurements) over a specified time period, you can use the following example:
+
+#### Example
+The following request gets time series of requests between 1444814238(timestamp) and 1445332638(timestamp).
+
+##### Request:
+```http
+GET /api/measurements/timeseries/?interval=daily&startedAt=1444814238&endedAt=1445332638
+Host: domain.com
+
+```
+
+##### Response
+```http
+HTTP/1.1 200 OK
+Date: Mon, 09 Dec 2013 14:18:47 GMT
+
+
+{
+  "serie": {
+    "2015-10-14": 0,
+    "2015-10-15": 62,
+    "2015-10-16": 3,
+    "2015-10-17": 0,
+    "2015-10-18": 0,
+    "2015-10-19": 0,
+    "2015-10-20": 0
+  }
+}
+```
+
+Another http get request example:
+```http
+GET /api/measurements/timeseries/?interval=hourly&startedAt=1444814238&endedAt=1445332638
+Host: domain.com
+```
