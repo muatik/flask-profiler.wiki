@@ -1,4 +1,4 @@
-#Development Policy
+# Development Policy
 
 ## Installing
 To develop flask-profiler, fork and clone the git this repo.
